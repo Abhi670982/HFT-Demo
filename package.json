@@ -6,15 +6,25 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test:radar-jobs": "tsx --require ./scripts/test-shims/server-only.cjs scripts/radar-jobs.test.mts",
+    "test:radar-hrs": "tsx --require ./scripts/test-shims/server-only.cjs scripts/radar-hrs.test.mts",
+    "test:radar-session": "tsx --require ./scripts/test-shims/server-only.cjs scripts/radar-session.test.mts",
+    "test:radar": "npm run test:radar-jobs && npm run test:radar-hrs && npm run test:radar-session",
+    "migrate:hrs": "tsx --env-file=.env.migrate scripts/migrate-hrs-from-hft.mts"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.121.0",
+    "@types/leaflet": "^1.9.23",
     "framer-motion": "^14.0.0",
+    "leaflet": "^1.9.4",
     "lucide-react": "^1.52.0",
     "next": "16.3.8",
     "pdfjs-dist": "^6.4.299",
     "react": "19.2.8",
-    "react-dom": "19.2.8"
+    "react-dom": "19.2.8",
+    "server-only": "^0.0.1",
+    "sonner": "^2.0.8"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
@@ -24,6 +34,7 @@
     "eslint": "^9",
     "eslint-config-next": "16.3.8",
     "tailwindcss": "^4",
+    "tsx": "^4.23.16",
     "typescript": "^5"
   }
 }

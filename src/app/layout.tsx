@@ -3,6 +3,7 @@ import { Caveat, Inter } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import SiteShell from "@/components/layout/SiteShell";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -59,14 +60,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="flex min-h-full flex-col">
         <Navbar />
-        {/* Rounded page shell — every page renders inside this premium container */}
-        <div
-          id="shell"
-          className="mx-auto mt-[76px] w-full max-w-[1440px] flex-1 overflow-x-clip bg-page transition-colors duration-300"
-        >
-          {children}
-          <Footer />
-        </div>
+        {/* Rounded page shell — every page renders inside this premium container, except the
+            full-bleed routes SiteShell lists (Job Radar: no shell, no footer) */}
+        <SiteShell footer={<Footer />}>{children}</SiteShell>
       </body>
     </html>
   );

@@ -18,6 +18,7 @@ import Link from "next/link";
 import { useState } from "react";
 import Logo from "@/components/ui/Logo";
 import Pill from "@/components/ui/Pill";
+import LiveRadarList from "./LiveRadarList";
 import { cn } from "@/lib/utils";
 
 const tabs = [
@@ -33,7 +34,9 @@ const tabs = [
 
 type TabId = (typeof tabs)[number]["id"];
 
-const demoContent: Record<TabId, { heading: string; note: string; rows: { title: string; meta: string; chip: string; tone: string }[] }> = {
+type Row = { title: string; meta: string; chip: string; tone: string };
+/** `live`: the tab shows the live Job Radar snapshot (LiveRadarList) instead of rows. */
+const demoContent: Record<TabId, { heading: string; note: string; rows: Row[]; live?: "jobs" | "hrs" }> = {
   strategy: {
     heading: "Career Strategy",
     note: "Your positioning, target roles and this week's plan — built with your strategist.",
@@ -54,21 +57,15 @@ const demoContent: Record<TabId, { heading: string; note: string; rows: { title:
   },
   opportunities: {
     heading: "Opportunities",
-    note: "Curated roles matched to your strategy by Job Finder and Job Scout.",
-    rows: [
-      { title: "Senior Product Manager — GrowthPad", meta: "92% match · posted 2h ago", chip: "New", tone: "bg-pastel-mint text-icon-teal" },
-      { title: "Lead PM — FinEdge", meta: "88% match · posted today", chip: "Shortlisted", tone: "bg-pastel-blue text-icon-blue" },
-      { title: "Product Manager — Shopkart", meta: "81% match · posted yesterday", chip: "Reviewing", tone: "bg-pastel-orange text-icon-orange" },
-    ],
+    note: "Live roles from Job Radar, across India's hiring cities.",
+    rows: [],
+    live: "jobs",
   },
   recruiters: {
     heading: "Recruiters",
-    note: "Recruiter Radar's live map of who's hiring in your domain.",
-    rows: [
-      { title: "A. Kapoor — Talent Partner, TechHire", meta: "Hiring: Senior PMs · active this week", chip: "Connect", tone: "bg-pastel-pink text-icon-pink" },
-      { title: "R. Nair — HR Director, FinEdge", meta: "Posted 3 relevant roles", chip: "Warm", tone: "bg-pastel-orange text-icon-orange" },
-      { title: "S. Mehta — Consultant, HireWorks", meta: "Suggested: intro via outreach agent", chip: "Queued", tone: "bg-pastel-lavender text-icon-violet" },
-    ],
+    note: "Recruiter Radar's live map of who's hiring, from the Job Radar snapshot.",
+    rows: [],
+    live: "hrs",
   },
   outreach: {
     heading: "Outreach",
@@ -182,6 +179,7 @@ export default function ClientDashboardPage() {
               transition={{ duration: 0.25 }}
               className="grid gap-4"
             >
+              {content.live ? <LiveRadarList kind={content.live} /> : null}
               {content.rows.map((row) => (
                 <div
                   key={row.title}
@@ -213,8 +211,8 @@ export default function ClientDashboardPage() {
           </AnimatePresence>
 
           <p className="rounded-2xl border border-dashed border-line dark:border-dark-line-strong bg-surface dark:bg-dark-surface/60 p-4 text-center text-xs leading-relaxed text-ink-500 dark:text-dark-text-muted">
-            Frontend demo dashboard with sample data — no real backend, no real client data. Replace
-            with live APIs when the backend is ready.
+            Opportunities and Recruiters are live from Job Radar. The other sections are a frontend
+            demo with sample data.
           </p>
 
           <div className="flex flex-wrap items-center justify-between gap-3 pb-4">
